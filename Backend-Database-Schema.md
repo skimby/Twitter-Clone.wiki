@@ -41,12 +41,9 @@
 | id             | integer   | primary key, auto-increment, not null |
 | userId     | integer| not null              |
 | tweetId      | integer |       not null        |
-| comment          | string(280)    |       |
-| image          | url    |       |
-| gif       | url|      |
-| emoji      | url    |              |
 | created_at     | date      | not null              |
 | updated_at     | date      | not null              |
+
 
 
 ## `Comments`
@@ -63,6 +60,7 @@
 | updated_at     | date      | not null              |
 
  
+
  ## `Likes`
 | Column Name    | Data Type | Details               |
 |----------------|-----------|-----------------------|
