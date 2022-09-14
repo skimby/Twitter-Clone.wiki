@@ -29,7 +29,6 @@
 | tweet      | string(280)|       not null        |
 | image          | url    |       |
 | gif       | url|      |
-| retweetId            | integer   |                       |
 | created_at     | date      | not null              |
 | updated_at     | date      | not null              |
 
