@@ -307,9 +307,9 @@ Returns all tweets for the user's feed
           "tweet": "my first tweet!",
           "image": null,
           "gif": null,
-		  "commentCount": 0,
-		  "retweetCount": 0,
-		  "likeCount" : 0,
+	"commentCount": 0,
+	"retweetCount": 0,
+	"likeCount" : 0,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         },
@@ -449,45 +449,45 @@ Returns post based on post ID and returns comments. Comments cannot be viewed on
     * Content-Type: application/json
   * Body:
 
-    ```json
-     {
-		"tweet": {
-			"id": 1,
-			"userId": 1
-			"tweet": "my first tweet!",
+```json
+{
+	"tweet": {
+		"id": 1,
+		"userId": 1
+		"tweet": "my first tweet!",
+		"image": null,
+		"gif": null,
+		"commentCount": 0,
+		"retweetCount": 0,
+		"likeCount" : 0,
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36"
+		},
+	"user": {
+		"id": 1,
+		"firstName": "Demo",
+		"profile_image": "img.com",
+		"username": "demo101",
+		"verified": false
+		},
+	"comments": [
+		{
+		"comment": {
+			"id": 2,
+			"userId": 2,
+			"comment": "cool tweet!",
 			"image": null,
-			"gif": null,
-			"commentCount": 0,
-			"retweetCount": 0,
-			"likeCount" : 0,
-			"createdAt": "2021-11-19 20:39:36",
+			"gif": "gif.com",
 			"updatedAt": "2021-11-19 20:39:36"
 			},
-        "user": {
-	        "id": 1,
-	        "firstName": "Demo",
-	        "profile_image": "img.com",
-	        "username": "demo101",
-	        "verified": false
-        },
-        "comments": [
-		        {
-		        "comment": {
-			         "id": 2,
-			         "userId": 2,
-			         "comment": "cool tweet!",
-			         "image": null,
-			         "gif": "gif.com",
-			         "updatedAt": "2021-11-19 20:39:36"
-		        },
-		        "user": {
-			        "id": 1,
-			        "firstName": "Demo",
-			        "username": "demo101",
-			        "profile_image": "img.com",
-			        "verified": false
-		        }  
-		    }    
+		"user": {
+			"id": 1,
+			"firstName": "Demo",
+			"username": "demo101",
+			"profile_image": "img.com",
+			"verified": false
+			}  
+		}    
         ]
         } 
     }
