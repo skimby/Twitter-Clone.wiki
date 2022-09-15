@@ -351,9 +351,9 @@ Returns all tweets for the explore page from all users.
           "tweet": "my first tweet!",
           "image": null,
           "gif": null,
-		  "commentCount": 0,
-		  "retweetCount": 0,
-		  "likeCount" : 0,
+	  "commentCount": 0,
+	  "retweetCount": 0,
+	  "likeCount" : 0,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         },
