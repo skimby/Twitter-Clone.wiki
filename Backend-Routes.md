@@ -307,9 +307,9 @@ Returns all tweets for the user's feed
           "tweet": "my first tweet!",
           "image": null,
           "gif": null,
-	"commentCount": 0,
-	"retweetCount": 0,
-	"likeCount" : 0,
+	  "commentCount": 0,
+	  "retweetCount": 0,
+	  "likeCount" : 0,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         },
@@ -491,7 +491,8 @@ Returns post based on post ID and returns comments. Comments cannot be viewed on
         ]
         } 
     }
-    ```
+```
+
 -   Error response: Could not find a tweet with the specified id
     -   Status Code: 404
     -   Headers:
