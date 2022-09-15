@@ -457,15 +457,15 @@ Returns post based on post ID and returns comments. Comments cannot be viewed on
           "tweet": "my first tweet!",
           "image": null,
           "gif": null,
-		  "commentCount": 0,
-		  "retweetCount": 0,
-		  "likeCount" : 0,
+	   "commentCount": 0,
+	   "retweetCount": 0,
+	   "likeCount" : 0,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         },
         "user": {
 	        "id": 1,
-	        "firstName": "Demo".
+	        "firstName": "Demo",
 	        "profile_image": "img.com",
 	        "username": "demo101",
 	        "verified": false
