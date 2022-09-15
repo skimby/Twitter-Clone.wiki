@@ -451,18 +451,18 @@ Returns post based on post ID and returns comments. Comments cannot be viewed on
 
     ```json
      {
-        "tweet": {
-          "id": 1,
-          "userId": 1
-          "tweet": "my first tweet!",
-          "image": null,
-          "gif": null,
-	   "commentCount": 0,
-	   "retweetCount": 0,
-	   "likeCount" : 0,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        },
+		"tweet": {
+			"id": 1,
+			"userId": 1
+			"tweet": "my first tweet!",
+			"image": null,
+			"gif": null,
+			"commentCount": 0,
+			"retweetCount": 0,
+			"likeCount" : 0,
+			"createdAt": "2021-11-19 20:39:36",
+			"updatedAt": "2021-11-19 20:39:36"
+			},
         "user": {
 	        "id": 1,
 	        "firstName": "Demo",
