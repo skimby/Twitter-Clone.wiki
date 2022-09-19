@@ -40,7 +40,7 @@ correct role(s) or permission(s).
     }
     ```
 
-## Get the Current User
+## Get Logged User
 
 Returns the information about the current user that is logged in.
 #### Route Renders: Route will render the frontend logged User profile page. 
@@ -58,27 +58,27 @@ Returns the information about the current user that is logged in.
   * Body:
 
  ```json
-    {
-	  "firstName": "Demo",
-	  "lastName": "Lition",
-	  "email": "demo@aa.io",
-	  "username": "demo101",
-	  "bio": "This is about me",
-	  "location": "Dallas, TX",
-	  "website": "demoLition.com",
-	  "profileImage": "myImage.com",
-	  "coverImage": "myImage.com",
-	  "verfied": false,
-	  "tweetCount" : 0,
-	  "followsCount": 1,
-	  "followerCount": 1,
-	  "createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
-	  "updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
-	 }
+{
+	"id": 1,
+	"firstName": "Demo",
+	"lastName": "Lition",
+	"username": "demo101",
+	"bio": "This is about me",
+	"location": "Dallas, TX",
+	"website": "demoLition.com",
+	"profileImage": "myImage.com",
+	"coverImage": "myImage.com",
+	"verfied": false,
+	"tweetCount" : 0,
+	"followsCount": 1,
+	"followerCount": 1,
+	"createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
+	"updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
+}
 ```
 
 
-## Get a User by user id
+## Get User by user id
 
 Returns the information about user by user id. 
 #### Route Renders: Route will render the frontend all other User profile pages. 
@@ -96,23 +96,23 @@ Returns the information about user by user id.
   * Body:
 
 ```json
-    {
-	  "firstName": "Demo",
-	  "lastName": "Lition",
-	  "email": "demo@aa.io",
-	  "username": "demo101",
-	  "bio": "This is about me",
-	  "location": "Dallas, TX",
-	  "website": "demoLition.com",
-	  "profileImage": "myImage.com",
-	  "coverImage": "myImage.com",
-	  "verfied": false,
-	  "tweetCount" : 0,
-	  "followsCount": 1,
-	  "followerCount": 1,
-	  "createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
-	  "updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
-	 }
+{
+	"id": 1,
+	"firstName": "Demo",
+	"lastName": "Lition",
+	"username": "demo101",
+	"bio": "This is about me",
+	"location": "Dallas, TX",
+	"website": "demoLition.com",
+	"profileImage": "myImage.com",
+	"coverImage": "myImage.com",
+	"verfied": false,
+	"tweetCount" : 0,
+	"followsCount": 1,
+	"followerCount": 1,
+	"createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
+	"updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
+}
 ```
 
 
@@ -142,25 +142,23 @@ information.
   * Headers:
     * Content-Type: application/json
   * Body:
-
 ```json
-  {
-	  "firstName": "Demo",
-	  "lastName": "Lition",
-	  "email": "demo@aa.io",
-	  "username": "demo101",
-	  "bio": "This is about me",
-	  "location": null,
-	  "website": null,
-	  "profileImage": "myImage.com",
-	  "coverImage": null,
-	  "verfied": false,
-	  "tweetCount" : 0,
-	  "followsCount": 0,
-	   "followerCount": 0,
-	  "createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
-	  "updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
-	 }
+{
+	"firstName": "Demo",
+	"lastName": "Lition",
+	"username": "demo101",
+	"bio": "This is about me",
+	"location": null,
+	"website": null,
+	"profileImage": "myImage.com",
+	"coverImage": null,
+	"verfied": false,
+	"tweetCount" : 0,
+	"followsCount": 0,
+	"followerCount": 0,
+	"createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
+	"updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
+}
 ```
 
 * Error Response: Invalid credentials
@@ -171,7 +169,7 @@ information.
 
 ```json
     {
-      "message": "Invalid credentials",
+      "message": "The provided credentials were invalid. Please retry with the correct username and password.",
       "statusCode": 401
     }
 ```
@@ -254,31 +252,47 @@ user's information.
 
     ```json
     {
-      "message": "User already exists",
+      "message": "Unique username required.",
       "statusCode": 403,
       "errors": {
-        "username": "User with that username already exists"
+        "username": 'A user with that username already exists. You may already have an account created. Otherwise, please choose another username.'
       }
     }
     ```
+* Error response: User already exists with the specified email
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
+ ```json
+{
+	"message": "Unique email required.",
+    "statusCode": 403,
+    "errors": {
+      "username": 'A user with that email already exists. You may already have an account created. Otherwise, please choose another email.'
+    }
+}
+```
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "email": "Invalid email",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
-      }
+```json
+{
+    "message": "Validation error",
+    "statusCode": 400,
+    "errors": {
+      "firstName": "Please provide a valid first name.",
+      "lastName": "Please provide a valid last name.",
+      "email": "Please provide a valid email.",
+      "username": "Username cannot be an email.",
+      "username": "Please provide a username with at least 4 character.",
     }
-    ```
+}
+```
 
 ## Get all Tweets (Feed Page) from followed users only
 
@@ -316,7 +330,7 @@ Returns all tweets for the user's feed
         "user": {
 	        "id": 1,
 	        "firstName": "Demo"
-	        "profile_image": "img.com",
+	        "profileImage": "img.com",
 	        "username": "demo101"
 	        "verified": false
         }
@@ -341,32 +355,31 @@ Returns all tweets for the explore page from all users.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "Tweets":[
         { 
-        "tweet": {
-          "id": 1,
-          "userId": 1
-          "tweet": "my first tweet!",
-          "image": null,
-          "gif": null,
-		  "commentCount": 0,
-		  "retweetCount": 0,
-		  "likeCount" : 0,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        },
-        "user": {
-	        "id": 1,
-	        "firstName": "Demo"
-	        "profile_image": "img.com",
-	        "username": "demo101"
-	        "verified": false
-        }
+			"id": 1,
+			"userId": 1
+			"tweet": "my first tweet!",
+			"image": null,
+	        "gif": null,
+			"commentCount": 0,
+			"retweetCount": 0,
+			"likeCount" : 0,
+	        "createdAt": "2021-11-19 20:39:36",
+	        "updatedAt": "2021-11-19 20:39:36"
+	        "User": {
+		        "id": 1,
+		        "firstName": "Demo"
+		        "profileImage": "img.com",
+		        "username": "demo101"
+		        "verified": false
+			 }
+	      }
        ]
     }
-    ```
+```
 
 ## Get all Tweets by User Id
 
@@ -389,7 +402,6 @@ Returns all tweets from a user by user id
 {
 	"Tweets": [
 		{
-		"tweet": {
 			"id": 1,
 			"userId": 1
 			"tweet": "my first tweet!",
@@ -399,11 +411,9 @@ Returns all tweets from a user by user id
 			"retweetCount": 0,
 			"likeCount" : 0,
 			"createdAt": "2021-11-19 20:39:36",
-			"updatedAt": "2021-11-19 20:39:36"
-			}
+			"updatedAt": "2021-11-19 20:39:36"			
 		},
 		{
-		"tweet": {
 			"id": 1,
 			"userId": 1
 			"tweet": "my first tweet!",
@@ -414,7 +424,6 @@ Returns all tweets from a user by user id
 			"likeCount" : 0,
 			"createdAt": "2021-11-19 20:39:36",
 			"updatedAt": "2021-11-19 20:39:36"
-			}
 		}
 	]
 }
@@ -451,7 +460,7 @@ Returns post based on post ID and returns comments. Comments cannot be viewed on
 
 ```json
 {
-	"tweet": {
+	"Tweet": {
 		"id": 1,
 		"userId": 1
 		"tweet": "my first tweet!",
@@ -462,35 +471,35 @@ Returns post based on post ID and returns comments. Comments cannot be viewed on
 		"likeCount" : 0,
 		"createdAt": "2021-11-19 20:39:36",
 		"updatedAt": "2021-11-19 20:39:36"
+		"User": {
+			"id": 1,
+			"firstName": "Demo",
+			"profileImage": "img.com",
+			"username": "demo101",
+			"verified": false
+			},
 		},
-	"user": {
-		"id": 1,
-		"firstName": "Demo",
-		"profile_image": "img.com",
-		"username": "demo101",
-		"verified": false
-		},
-	"comments": [
+	"Comments": [
 		{
-		"comment": {
 			"id": 2,
 			"userId": 2,
+			"tweetId": 3
 			"comment": "cool tweet!",
 			"image": null,
 			"gif": "gif.com",
-			"updatedAt": "2021-11-19 20:39:36"
-			},
-		"user": {
-			"id": 1,
-			"firstName": "Demo",
-			"username": "demo101",
-			"profile_image": "img.com",
-			"verified": false
-			}  
-		}    
+			"createdAt": "2021-11-19 20:39:36"	,
+			"updatedAt": "2021-11-19 20:39:36"	
+			"user": {
+				"id": 1,
+				"firstName": "Demo",
+				"username": "demo101",
+				"profileImage": "img.com",
+				"verified": false
+				} 
+		}     
         ]
         } 
-    }
+}
 ```
 -   Error response: Could not find a tweet with the specified id
     -   Status Code: 404
@@ -511,17 +520,17 @@ Creates a tweet
 * Require Authentication: True
 * Request
   * Method: POST
-  * URL: '/api/tweets'
+  * URL: '/api/tweets/create'
   * Headers:
     * Content-Type: application/json
   * Body: 
    
 ```json
-   { 
-       "tweet": "my first tweet!",
-       "image": null,
-       "gif": null,
-    }
+{ 
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null
+}
 ```
 
 * Successful Response
@@ -531,16 +540,15 @@ Creates a tweet
   * Body:
 
 ```json
-   { 
-     "tweet": {
-       "id": 1,
-       "userId": 1
-       "tweet": "my first tweet!",
-       "image": null,
-       "gif": null,
-       "createdAt": "2021-11-19 20:39:36",
-       "updatedAt": "2021-11-19 20:39:36"
-    }
+{ 
+	"id": 1,
+	"usTrId": 1,
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
  * Error Response: Body validation errors
   * Status Code: 400
@@ -553,14 +561,14 @@ Creates a tweet
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "tweet": "tweet is required",
+        "tweet": "Please provide a tweet.",
       }
     }
 ```
 
 ## Edit a Tweet
 
-Edit a tweet
+Edit a tweet caption only.
 #### Route Renders: Modal form upon clicking button on side nav
 
 * Require Authentication: True
@@ -572,11 +580,9 @@ Edit a tweet
     * Content-Type: application/json
   * Body: 
 ```json
-   { 
-       "tweet": "my first tweet!!!!!",
-       "image": null,
-       "gif": null,
-    }
+{ 
+	"tweet": "my first tweet!!!!!"
+}
 ```
 
 * Successful Response
@@ -586,16 +592,15 @@ Edit a tweet
   * Body:
 
 ```json
-   { 
-     "tweet": {
-       "id": 1,
-       "userId": 1
-       "tweet": "my first tweet!",
-       "image": null,
-       "gif": null,
-       "createdAt": "2021-11-19 20:39:36",
-       "updatedAt": "2021-11-19 20:39:36"
-    }
+{ 
+	"id": 1,
+	"userId": 1
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
  * Error Response: Body validation errors
   * Status Code: 400
@@ -608,12 +613,12 @@ Edit a tweet
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "tweet": "tweet is required",
+        "tweet": "Please provide a tweet.",
       }
     }
 ```
 
-* Error response: Couldn't find a Tweet with the specified id
+* Error response: Could not find a tweet with the specified id.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -621,11 +626,22 @@ Edit a tweet
 
 ```json
     {
-      "message": "Tweet could not be found",
+      "message": "Could not find a tweet with the specified id.",
       "statusCode": 404
     }
 ```
-    
+* Error response: Cannot edit a tweet that is not yours.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+    {
+      "message": "Cannot edit a tweet that is not yours.",
+      "statusCode": 404
+    }
+```
 
 
 ## Create a Comment for Tweet by Tweet Id
@@ -635,7 +651,7 @@ Creates a comment for a tweet.
  * Require Authentication: True
  * Request
 	 * Method: POST
-	 * URL: /api/tweets/:tweetId/comment
+	 * URL: /api/comments/tweets/:tweetId
 	 * Headers: 
 		 * Content-Type: application/json
 	* Body: 
@@ -644,8 +660,7 @@ Creates a comment for a tweet.
     {
       "comment": "super cool tweet!!", 
       "image": null,
-      "gif": null,
-      "updatedAt": "2021-11-19 20:39:36"
+      "gif": null
     }
 ```
 
@@ -656,20 +671,12 @@ Creates a comment for a tweet.
    *Body:
 ```json
 {
-    "comment": {
-		"id": "1",
-		"userId": 1,
-		"tweetId": 2,
-		"comment": "super cool tweet!!", 
-		"updatedAt": "2021-11-19 20:39:36"
-      },
-    "user": {
-		"id": 1,
-		"firstName": "Demo"
-		"profile_image": "img.com",
-		"username": "demo101"
-		"verified": false
-        }
+	"id": "1",
+	"userId": 1,
+	"tweetId": 2,
+	"comment": "super cool tweet!!", 
+	"createdAt": "2021-11-19 20:39:36"
+	"updatedAt": "2021-11-19 20:39:36"
 }
 ```
 
@@ -679,38 +686,30 @@ Creates a comment for a tweet.
         -   Content-Type: application/json
     -   Body:
     
-    ```json
-    {
-    "message": "Tweet could not be found",
-	 "statusCode": 404
-    }
-    ```
+```json
+{
+	"message": "Tweet could not be found",
+	"statusCode": 404
+}
+```
 
--   Error response: Unauthorized
--   Status Code: 403        
-    -   Headers:
-        -   Content-Type: application/json
-    -   Body:
-    ```json
-    {
-     "message": "Not authorized",
-	 "statusCode": 403
-    }
-    ```
 	
 ## Edit A Comment
-Updates and returns an existing comment.
+Updates and returns an existing comment caption.
 #### Route Renders: a modal form to edit comment
 
  * Require Authentication: True
  * Request
 	 * Method: PUT
-	 * URL: /api/tweets/:tweetId/comments/:comment_id
+	 * URL: /api/comments/:commentId/tweets/:tweetId
 	 * Headers: 
 		 * Content-Type: application/json
-	* Body:  {
-		 "body": "edit",
-	}
+	* Body:  
+```json
+{ 
+	"tweet": "my first comment!!!!!"
+}
+```
 
   * Successful Response
   * Status Code: 200
@@ -718,22 +717,14 @@ Updates and returns an existing comment.
     * Content-Type: application/json
    * Body:
 ```json
-    {
-	    "comment": {
-	      "id": "1",
-	      "userId": 1,
-	      "tweetId": 2,
-	      "comment": "super cool tweet!!", 
-	      "updatedAt": "2021-11-19 20:39:36"
-	      },
-	    "user": {
-	        "id": 1,
-	        "firstName": "Demo"
-	        "profile_image": "img.com",
-	        "username": "demo101"
-	        "verified": false
-        }
-    }
+{
+	"id": "1",
+	"userId": 1,
+	"tweetId": 2,
+	"comment": "super cool tweet!!", 
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
 
 -   Error response: Could not find a Tweet with the specified id    
@@ -749,21 +740,6 @@ Updates and returns an existing comment.
     }
 ```
 
--   Error response: Unauthorized
--   Status Code: 403        
-    -   Headers:
-        -   Content-Type: application/json
-    -   Body:
-```json
-    {
-     "message": "Not authorized",
-	 "statusCode": 403
-    }
-```
-	
-
-
-
 
 ## Delete a Comment
 Delete a comment.
@@ -772,7 +748,7 @@ Delete a comment.
  * Require Authentication: True
  * Request
 	 * Method: DELETE
-	 * URL: /api/tweets/:tweetId/comments/:comment_id
+	 * URL: /api/comments/:commentId/tweets/:tweetId
 
   * Successful Response
   * Status Code: 200
@@ -781,22 +757,13 @@ Delete a comment.
    * Body:
    
 ```json
-	 { 
-	    "comment": {
-	      "id": "1",
-	      "userId": 1,
-	      "tweetId": 2,
-	      "comment": "super cool tweet!!", 
-	      "updatedAt": "2021-11-19 20:39:36"
-	      },
-	    "user": {
-	        "id": 1,
-	        "firstName": "Demo"
-	        "profile_image": "img.com",
-	        "username": "demo101"
-	        "verified": false
-	        }
-    }
+{ 
+	"id": "1",
+	"userId": 1,
+	"tweetId": 2,
+	"comment": "super cool tweet!!", 
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
 
 -   Error response: Could not find a Tweet with the specified id    
@@ -805,33 +772,21 @@ Delete a comment.
         -   Content-Type: application/json
     -   Body:
     
-    ```json
-    {
-    "message": "Tweet could not be found",
-	 "statusCode": 404
-    }
-    ```
+```json
+{
+	"message": "Could not find a Tweet with the specified id.",
+	"statusCode": 404
+}
+```
 
--   Error response: Unauthorized
--   Status Code: 403        
-    -   Headers:
-        -   Content-Type: application/json
-    -   Body:
-    ```json
-    {
-     "message": "Not authorized",
-	 "statusCode": 403
-    }
-    ```
-
-## Like a tweet based on the tweet id
+## Create a Like for tweet based on the tweet id
 
 Like (Create) a tweet based on tweet id
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: '/api/tweets/:tweetId'
+  * URL: '/api/likes/tweets/:tweetId'
   * Body: none
 
 * Successful Response
@@ -840,31 +795,42 @@ Like (Create) a tweet based on tweet id
     * Content-Type: application/json
   * Body:
 
- ```json
-   { 
-     "tweet": {
-       "id": 1,
-       "userId": 1
-       "tweet": "my first tweet!",
-       "image": null,
-       "gif": null,
-       "createdAt": "2021-11-19 20:39:36",
-       "updatedAt": "2021-11-19 20:39:36"
-    }
+```json
+{ 
+	"id": 1,
+	"userId": 1
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
 
-* Error response: Can not like a tweet that is already liked
+* Error response: Cannot like a tweet twice.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Can not like a tweet that is already liked",
-      "statusCode": 404
-    }
-    ```
+```json
+{
+	"message": "Cannot like a tweet twice.",
+	"statusCode": 404
+}
+```
+* Error response: Could not find a Tweet with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a Tweet with the specified id.",
+	"statusCode": 404
+}
+```
 
 ## Delete a Like (unlike)
 
@@ -874,7 +840,7 @@ Delete an existing like on a tweet
 * Require proper authorization: Like must belong to the current 'Like' on the tweet
 * Request
   * Method: DELETE
-  * URL: '/api/tweets/:tweetId'
+  * URL: '/api/likes/:likeId/tweets/:tweetId'
   * Body: none
 
 * Successful Response
@@ -882,42 +848,51 @@ Delete an existing like on a tweet
   * Headers:
     * Content-Type: application/json
   * Body:
-
 ```json
-   { 
-     "tweet": {
-       "id": 1,
-       "userId": 1
-       "tweet": "my first tweet!",
-       "image": null,
-       "gif": null,
-       "createdAt": "2021-11-19 20:39:36",
-       "updatedAt": "2021-11-19 20:39:36"
-    }
+{ 
+	"id": 1,
+	"userId": 1
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
 
-* Error response: Cannot unlike a tweet you do not already like
+* Error response: Cannot unlike a tweet you do not already like.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
 ```json
-    {
-      "message": "Cannot unlike a tweet you do not already like",
-      "statusCode": 404
-    }
+{
+	"message":"Cannot unlike a tweet you do not already like.",
+	"statusCode": 404
+}
+```
+* Error response: Could not find a Tweet with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a Tweet with the specified id.",
+	"statusCode": 404
+}
 ```
 
-
-## Get user's followers accounts
+## Get all the followers for the user
 
 Gets all the followers for the user
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: '/api/users/:userId/followers
+  * URL: '/api/follows/users/:userId/followers
   * Body: none
 
 * Successful Response
@@ -927,24 +902,39 @@ Gets all the followers for the user
   * Body:
 
 ```json
-    {
-      "Followers": [
-        {  
-          "user_id": 1,
-          "follower_id": 1,
-          "User": {
-	        "id": 1,
-	        "firstName": "skim",
-	        "username": "skimby",
-	        "bio": "my name is skimby!",
-	        "profileImage": "profileImage.com"
-           }
-        }
-      ]
-    }
+{
+"Followers": [
+	{  
+		"id": 1,
+		"userId": 1,
+		"followerId": 1,
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+		"User": {
+			"id": 1,
+			"firstName": "skim",
+			"username": "skimby",
+			"bio": "my name is skimby!",
+			"profileImage": "profileImage.com",
+			"verified": false
+		}
+	}
+]
+}
 ```
+* Error response: Could not find a User with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-## Get all of the User's following accounts 
+```json
+{
+	"message": "Could not find a User with the specified id.",
+	"statusCode": 404
+}
+```
+## Get all Follows for user
 
 Gets all accounts the user is following
 
@@ -961,23 +951,87 @@ Gets all accounts the user is following
   * Body:
 
 ```json
-    {
-      "Following": [
-        {  
-          "user_id": 1,
-          "follower_id": 1,
-          "User": {
-	        "id": 1,
-	        "firstName": "skim",
-	        "username": "skimby",
-	        "bio": "my name is skimby!",
-	        "profileImage": "profileImage.com"
-           }
-        }
-      ]
-    }
+{
+	"Following": [
+		{  
+		"id": 1,
+		"userId": 1,
+		"followerId": 1,
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+		"User": {
+			"id": 1,
+			"firstName": "skim",
+			"username": "skimby",
+			"bio": "my name is skimby!",
+			"profileImage": "profileImage.com",
+			"verified": false
+			}
+		}
+	]
+}
 ```
 
+* Error response: Could not find a User with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a User with the specified id.",
+	"statusCode": 404
+}
+```
+
+
+## Get all of the Logged User's following accounts 
+
+Gets all accounts the currently logged user is following
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/follows/users/me'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"LoggedUserFollowing": [
+		{  
+			"userId": 1,
+			"followerId": 1,
+			"User": {
+				"id": 1,
+				"firstName": "skim",
+				"username": "skimby",
+				"bio": "my name is skimby!",
+				"profileImage": "profileImage.com",
+				"verified": false
+			}
+		}
+	]
+}
+```
+* Error response: Could not find the logged User.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find the logged User.",
+	"statusCode": 404
+}
+```
 
 ## Follow a User (Create)
 
@@ -986,7 +1040,7 @@ Follow (Create) a user by user id.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: '/api/follows/users/:userId/post'
+  * URL: '/api/follows/users/:userId/follow'
   * Body: none
 
 ```json
@@ -1003,26 +1057,38 @@ Follow (Create) a user by user id.
   * Body:
 
 ```json
-    {
-      "id": 1,
-      "userId": 2,
-      "followerId": 1,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
+{
+	"id": 1,
+	"userId": 2,
+	"followerId": 1,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
-
-* Error response: Could not find a User with the specified id
+* Error response: Cannot follow a user twice.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
 ```json
-    {
-      "message": "User could not be found",
-      "statusCode": 404
-    }
+{
+	"message": "Cannot follow a user twice.",
+	"statusCode": 404
+}
+```
+
+* Error response: Could not find a User with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a User with the specified id.",
+	"statusCode": 404
+}
 ```
 
 
@@ -1034,7 +1100,7 @@ Delete a follow
 * Require proper authorization: User must already be following the other user
 * Request
   * Method: DELETE
-  * URL: '/api/follows/users/:userId/delete'
+  * URL: '/api/follows/users/:userId/follows/:followId'
   * Body: none
 
 * Successful Response
@@ -1044,13 +1110,13 @@ Delete a follow
   * Body:
 
 ```json
-    {
-      "id": 1,
-      "userId": 2,
-      "followerId": 1,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
+{
+	"id": 1,
+	"userId": 2,
+	"followerId": 1,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
 ```
 
 * Error response: Could not find a User with the specified id
@@ -1060,9 +1126,9 @@ Delete a follow
   * Body:
 
 ```json
-    {
-      "message": "User could not be found",
-      "statusCode": 404
-    }
+{
+	"message": "User could not be found",
+	"statusCode": 404
+}
 ```
 
