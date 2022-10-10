@@ -255,7 +255,7 @@ user's information.
       "message": "Unique username required.",
       "statusCode": 403,
       "errors": {
-        "username": 'A user with that username already exists.'
+        "username": "A user with that username already exists."
       }
     }
     ```
@@ -270,7 +270,7 @@ user's information.
 	"message": "Unique email required.",
     "statusCode": 403,
     "errors": {
-      "username": 'A user with that email already exists.'
+      "username": "A user with that email already exists."
     }
 }
 ```
@@ -357,7 +357,8 @@ Returns all tweets for the explore page from all users.
 
 ```json
     {
-      "Tweets":[
+      "Tweets":
+      [
         { 
 			"id": 1,
 			"userId": 1
