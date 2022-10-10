@@ -92,8 +92,3 @@ As a logged in user I can log out of the application on the nav bar.
 * The follow/follower count will be subtracted from respective profiles. 
 
 
-## Retweets
-### Create Retweet
-* Logged in users can retweet other retweets
-* Retweets for each user can be viewed on the Retweet tab on user page
-
