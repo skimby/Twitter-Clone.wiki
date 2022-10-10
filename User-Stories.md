@@ -2,8 +2,8 @@
 
 As an unregistered user, I am able to sign up for the application via a sign-up form.
 
-* When I am on the `/signup` page:
-  * I am able to enter my credentials (Required: first name, last name, username, email, and password, Optional: bio, location, website, profile image, cover image) on a form. Optional information can be edited later and not required to create a user. 
+* When I am on the `/` home page and I click on the Sign Up and the modal appears:
+  * I am able to enter my credentials (Required: first name, last name, username, email, and password, Optional: bio, location, website, profile image, cover image) on a form. 
     * Once the user signs up successfully, all the site's features are accessible.
 
 * When invalid data is entered on the sign-up form:
@@ -14,7 +14,7 @@ As an unregistered user, I am able to sign up for the application via a sign-up 
 
 As a registered user I am able to access the application after logging in successfully.
 
-* When I'm on the `/login` page:
+* When I'm on the `/` home page and select the Log in option, the modal appears:
   * I am able to enter my username and password on a form.
     * The application will give me access after logging in. 
   * When invalid data is entered on the log-in form:
@@ -30,7 +30,7 @@ Unregistered users can access the site by clicking the 'Demo User' button on the
 As a logged in user I can log out of the application on the nav bar. 
 
 * While on any page of the site:
-  * I can log out of my account and be redirected to the application's sign up/in page.
+  * I can log out of my account and be redirected to the application's home (sign up/in) page.
 
 
 ## Tweet
@@ -38,7 +38,7 @@ As a logged in user I can log out of the application on the nav bar.
 * Logged in users can create a tweet by filling out a form with a tweet (caption) and add an optional emoji, gif or image.
 ### Viewing Tweet
 * Logged in users can see tweets from other users they follow on the home page. 
-* They can also see tweets from a wider audience outside their followers on the explore page.
+* They can also see tweets from a wider audience (non followers) outside their followers on the explore page.
 ### Updating Tweet
 * Logged users can edit their own tweet captions only.
 ### Deleting Tweet
@@ -52,7 +52,7 @@ As a logged in user I can log out of the application on the nav bar.
 ### Viewing Comments
 * Logged in users can view comments from any tweet. 
 ### Updating Comments
-* Logged in users can edit their own comment and resubmit. 
+* Logged in users can edit their own comment only and resubmit. 
 ### Deleting Comments
 * Logged in users can delete their own comment.
 * Comments will no longer be visible on the tweet. 
@@ -62,6 +62,7 @@ As a logged in user I can log out of the application on the nav bar.
 * Logged users can retweet a tweet.
 ### View Retweet
 * Logged users can see the retweet count for a tweet.
+* All retweets from a user can be seen on their user page under the Retweet tab
 ### Delete Retweet
 * Logged users can undo (delete) their retweet for a tweet. 
 * Retweet count will be subtracted from the total retweet count.
