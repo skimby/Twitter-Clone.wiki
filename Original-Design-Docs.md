@@ -47,6 +47,8 @@ The Twitter Clone is a pixel perfect application clone of the Twitter site. It w
  
 ## Bonus Features
  - Retweets feature (similar to likes)
+ - Allowing users to upload or gif to their tweet or comment.
+ - Implementing a pop up emoji picker (PicMo) to their tweet or comment.
  - Creating a get all likes, tweets and retweets component on the user page that collects all the user's actions
  - Verified badge for approved verified users (currently only implemented on the Demo user)
  - Modal forms
