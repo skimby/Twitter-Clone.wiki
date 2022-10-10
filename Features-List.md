@@ -24,7 +24,7 @@
 ## Tweet 
 *Full CRUD Feature*
 
- - Users can create a tweet (upload an image and/or add a gif)
+ - Users can create a tweet with emojis (upload an image and/or add a gif)
   - Users can see tweet they created
 - Users can delete tweet they created
 - Users can edit tweet they created (caption)
@@ -33,15 +33,17 @@
 ## Retweet 
 *Create, Delete, Read Features*
 
- - Users can create a retweet an existing tweet and add their own tweet or upload an image and/or add a gif in response
-  - Users can see retweets
+ - Users can create a retweet a tweet
+  - Users can see retweets on the Retweet tab on their user page
+ - Retweet count on a post will be counted on the tweet
 - Users can delete their retweet
  
 
 ## Comments 
 *Full CRUD Feature*
-* Users can comment on other users posts and their own posts
+* Users can comment on other users posts with emoji and/or upload an image or gif 
 * Users can see the comments on an individual post
+* Comment count can be seen on each tweet
 * Users can edit their comments
 * Users can delete their comments
 
@@ -50,6 +52,7 @@
 * Users can like other users tweets including their own
 * Users can unlike other user tweets including their own
 * Users can see the number of likes on a specific tweet
+* Users can see the likes tweets by each user on the Likes tab on user page
 
 
 ## Follow 
@@ -61,5 +64,3 @@
 * Users can see who other users are following
 
 
-## Search 
-* Users can search other users
