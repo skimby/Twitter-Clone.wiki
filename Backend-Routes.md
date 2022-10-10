@@ -78,7 +78,7 @@ Returns the information about the current user that is logged in.
 ```
 
 
-## Get User by user id
+## Get User by User Id
 
 Returns the information about user by user id. 
 #### Route Renders: Route will render the frontend all other User profile pages. 
@@ -255,7 +255,7 @@ user's information.
       "message": "Unique username required.",
       "statusCode": 403,
       "errors": {
-        "username": 'A user with that username already exists. You may already have an account created. Otherwise, please choose another username.'
+        "username": 'A user with that username already exists.'
       }
     }
     ```
@@ -270,7 +270,7 @@ user's information.
 	"message": "Unique email required.",
     "statusCode": 403,
     "errors": {
-      "username": 'A user with that email already exists. You may already have an account created. Otherwise, please choose another email.'
+      "username": 'A user with that email already exists.'
     }
 }
 ```
@@ -644,6 +644,58 @@ Edit a tweet caption only.
 ```
 
 
+## Delete a Tweet
+Delete a tweet.
+#### Route Renders: Deletes tweet
+
+ * Require Authentication: True
+ * Request
+	 * Method: DELETE
+	 * URL: /api/tweets/:tweetId/delete
+
+  * Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+   * Body:
+   
+```json
+{ 
+	"id": "1",
+	"userId": 1,
+	"tweetId": 2,
+	"comment": "super cool tweet!!", 
+	"updatedAt": "2021-11-19 20:39:36"
+}
+```
+
+-   Error response: Could not find a Tweet with the specified id    
+-   Status Code: 404        
+    -   Headers:
+        -   Content-Type: application/json
+    -   Body:
+    
+```json
+{
+	"message": "Could not find a Tweet with the specified id.",
+	"statusCode": 404
+}
+```
+
+## Get a Search request from GIPHY
+
+Returns all gifs that meet the search condition.
+#### Route Renders: Search for gif for tweets or comments.
+
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: '/api/tweets/search/:query'
+  * Body: none
+
+
+
+
 ## Create a Comment for Tweet by Tweet Id
 Creates a comment for a tweet.
 #### Route Renders: A modal on the feed/explore page and a static form on the one tweet page by id. 
@@ -885,6 +937,133 @@ Delete an existing like on a tweet
 }
 ```
 
+
+## Get all Likes for Tweet by Tweet Id
+
+Gets all the likes for a tweet
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/likes/tweets/:tweetId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+[
+	{
+		"id": 4,
+		"userId" : 3,
+		"tweetId": 1,
+		"createdAt": "Mon, 12 Sep 2022 20:01:11 GMT",
+   "updatedAt": "Mon, 12 Sep 2022 20:01:11 GMT"
+	}
+]
+```
+* Error response: Could not find a User with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a User with the specified id.",
+	"statusCode": 404
+}
+```
+
+
+## Get all Likes by User Id
+
+Gets all the likes by User
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/likes/users/:userId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+[
+	{
+		"id": 2,
+		"userId": 1,
+		"tweet": "loving these bird gifs! hahaha",
+		"image": null,
+		"gif": "[https://media.giphy.com/media/3o7WIKJzFh68P9iJI4/giphy.gif](https://media.giphy.com/media/3o7WIKJzFh68P9iJI4/giphy.gif)",
+		"createdAt": ["Sun","Oct","09","2022"],
+		"updatedAt": ["Sun","Oct","09","2022"],
+		"User": 
+			{
+			"id": 1,
+			"firstName": "Demo",
+			"lastName": "Bird",
+			"username": "demo",
+			"bio": "I am the demo user and the official Twitter logo!",
+			"location": "Everywhere",
+			"website": "[https://twitter.com](https://twitter.com/)",
+			"profileImage": "[http://store-images.s-microsoft.com/image/apps.50484.9007199266244427.4d45042b-d7a5-4a83-be66-97779553b24d.2c71c1ea-c28f-4dd1-b72d-c43cdd3476f4](http://store-images.s-microsoft.com/image/apps.50484.9007199266244427.4d45042b-d7a5-4a83-be66-97779553b24d.2c71c1ea-c28f-4dd1-b72d-c43cdd3476f4)",
+			"coverImage": "[https://media.wired.com/photos/5941a9186600f013e9634520/191:100/w_1910,h_1000,c_limit/Twitter-FeatureArt.jpg](https://media.wired.com/photos/5941a9186600f013e9634520/191:100/w_1910,h_1000,c_limit/Twitter-FeatureArt.jpg)",
+			"verified": true,
+			"createdAt": "2022-10-09T18:43:05.000Z",
+			"updatedAt": "2022-10-09T18:43:05.000Z"},
+			"createdAt1": "2022-10-09T18:43:05.000Z",
+			"commentCount": 0,
+			"retweetCount": 1,
+			"likeCount": 3,
+			"likes": 
+				[
+					{	
+					"id": 1,
+					"userId": 1,
+					"tweetId": 2,
+					"createdAt": "2022-10-09T18:43:05.000Z",
+					"updatedAt": "2022-10-09T18:43:05.000Z"},
+					{
+					"id": 5,
+					"userId": 3,
+					"tweetId": 2,
+					"createdAt": "2022-10-09T18:43:05.000Z",
+					"updatedAt": "2022-10-09T18:43:05.000Z"
+					}
+				],
+			"retweets": [
+				{
+					"id": 2,
+					"userId": 3,
+					"tweetId": 2,
+					"createdAt": "2022-10-09T18:43:05.000Z",
+					"updatedAt": "2022-10-09T18:43:05.000Z"
+				}	
+			]
+		}
+]
+```
+* Error response: Could not find a User with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a User with the specified id.",
+	"statusCode": 404
+}
+```
+
 ## Get all the followers for the user
 
 Gets all the followers for the user
@@ -1033,6 +1212,57 @@ Gets all accounts the currently logged user is following
 }
 ```
 
+
+
+## Get all accounts that the Logged User does not follow
+
+Gets all non-followed users
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/follows/users/:userId/nonFollowers'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+  
+{
+"nonFollowers": 
+	[
+		{
+			"id": 4,
+			"firstName": "Flamingo",
+			"lastName": "Pink",
+			"username": "flamingflamingo",
+			"bio": "Pink is my favorite color but you already knew that.",
+			"location": "Galapolos Islands",
+			"website": "[https://facts.net/flamingo-facts/](https://facts.net/flamingo-facts/)",
+			"profileImage": "[https://images.unsplash.com/photo-1629394661462-13ea8fe156ef?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8M3x8fGVufDB8fHx8&w=1000&q=80](https://images.unsplash.com/photo-1629394661462-13ea8fe156ef?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxleHBsb3JlLWZlZWR8M3x8fGVufDB8fHx8&w=1000&q=80)",
+			"coverImage": "[https://www.travelandleisure.com/thmb/nT4rCPeW_GCtozBoLuYpSFh0sn0=/775x581/smart/filters:no_upscale()/flamingo-beach-aruba-FLAM0517-b2f4c8163f154fbab2aea7b2d3139ae1.jpg](https://www.travelandleisure.com/thmb/nT4rCPeW_GCtozBoLuYpSFh0sn0=/775x581/smart/filters:no_upscale()/flamingo-beach-aruba-FLAM0517-b2f4c8163f154fbab2aea7b2d3139ae1.jpg)",
+			"verified": false,
+			"createdAt": "2022-10-09T18:43:05.000Z",
+			"updatedAt": "2022-10-09T18:43:05.000Z"
+			}
+		]
+```
+* Error response: Could not find the logged User.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find the logged User.",
+	"statusCode": 404
+}
+```
 ## Follow a User (Create)
 
 Follow (Create) a user by user id. 
