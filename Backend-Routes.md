@@ -682,6 +682,91 @@ Delete a tweet.
 }
 ```
 
+
+## Get all Tweets liked by a user by user id
+
+Gets all the tweets that user has liked
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/tweets/users/:userId/likes
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+[
+	{
+		"id": 2,
+		"userId": 1,
+		"tweet": "loving these bird gifs! hahaha",
+		"image": null,
+		"gif": "[https://media.giphy.com/media/3o7WIKJzFh68P9iJI4/giphy.gif](https://media.giphy.com/media/3o7WIKJzFh68P9iJI4/giphy.gif)",
+		"createdAt": ["Sun","Oct","09","2022"],
+		"updatedAt": ["Sun","Oct","09","2022"],
+		"User": 
+			{
+			"id": 1,
+			"firstName": "Demo",
+			"lastName": "Bird",
+			"username": "demo",
+			"bio": "I am the demo user and the official Twitter logo!",
+			"location": "Everywhere",
+			"website": "[https://twitter.com](https://twitter.com/)",
+			"profileImage": null,
+			"coverImage": null,
+			"verified": true,
+			"createdAt": "2022-10-09T18:43:05.000Z",
+			"updatedAt": "2022-10-09T18:43:05.000Z"},
+			"createdAt1": "2022-10-09T18:43:05.000Z",
+			"commentCount": 0,
+			"retweetCount": 1,
+			"likeCount": 3,
+			"likes": 
+				[
+					{	
+					"id": 1,
+					"userId": 1,
+					"tweetId": 2,
+					"createdAt": "2022-10-09T18:43:05.000Z",
+					"updatedAt": "2022-10-09T18:43:05.000Z"},
+					{
+					"id": 5,
+					"userId": 3,
+					"tweetId": 2,
+					"createdAt": "2022-10-09T18:43:05.000Z",
+					"updatedAt": "2022-10-09T18:43:05.000Z"
+					}
+				],
+			"retweets": [
+				{
+					"id": 2,
+					"userId": 3,
+					"tweetId": 2,
+					"createdAt": "2022-10-09T18:43:05.000Z",
+					"updatedAt": "2022-10-09T18:43:05.000Z"
+				}	
+			]
+		}
+]
+```
+* Error response: Could not find a User with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a User with the specified id.",
+	"statusCode": 404
+}
+```
 ## Get a Search request from GIPHY
 
 Returns all gifs that meet the search condition.
@@ -693,7 +778,16 @@ Returns all gifs that meet the search condition.
   * URL: '/api/tweets/search/:query'
   * Body: none
 
+## Get all Trending GIFS as a landing page
 
+Returns all trending GIFS on GIPHY as the landing page of GIFs before a search request
+#### Route Renders: Trending gifs for tweets or comments.
+
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: '/api/tweets/trending'
+  * Body: none
 
 
 ## Create a Comment for Tweet by Tweet Id
@@ -830,7 +924,31 @@ Delete a comment.
 	"statusCode": 404
 }
 ```
+## Get all Likes for user
 
+Gets all liked tweets by user id
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/likes/tweets/:tweetId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	{
+		"id": 4,
+		"userId": 3,
+		"tweetId": 1,
+		"createdAt": "2022-10-09T18:43:05.000Z",
+		"updatedAt": "2022-10-09T18:43:05.000Z"
+	}
+```
 ## Create a Like for tweet based on the tweet id
 
 Like (Create) a tweet based on tweet id
@@ -848,15 +966,13 @@ Like (Create) a tweet based on tweet id
   * Body:
 
 ```json
-{ 
-	"id": 1,
-	"userId": 1
-	"tweet": "my first tweet!",
-	"image": null,
-	"gif": null,
-	"createdAt": "2021-11-19 20:39:36",
-	"updatedAt": "2021-11-19 20:39:36"
-}
+	{
+		"id": 4,
+		"userId": 3,
+		"tweetId": 1,
+		"createdAt": "2022-10-09T18:43:05.000Z",
+		"updatedAt": "2022-10-09T18:43:05.000Z"
+	}
 ```
 
 * Error response: Cannot like a tweet twice.
@@ -901,15 +1017,13 @@ Delete an existing like on a tweet
     * Content-Type: application/json
   * Body:
 ```json
-{ 
-	"id": 1,
-	"userId": 1
-	"tweet": "my first tweet!",
-	"image": null,
-	"gif": null,
-	"createdAt": "2021-11-19 20:39:36",
-	"updatedAt": "2021-11-19 20:39:36"
-}
+	{
+		"id": 4,
+		"userId": 3,
+		"tweetId": 1,
+		"createdAt": "2022-10-09T18:43:05.000Z",
+		"updatedAt": "2022-10-09T18:43:05.000Z"
+	}
 ```
 
 * Error response: Cannot unlike a tweet you do not already like.
@@ -938,7 +1052,7 @@ Delete an existing like on a tweet
 ```
 
 
-## Get all Likes for Tweet by Tweet Id
+## Get all Tweets by Tweet Id
 
 Gets all the likes for a tweet
 
@@ -978,91 +1092,6 @@ Gets all the likes for a tweet
 }
 ```
 
-
-## Get all Likes by User Id
-
-Gets all the likes by User
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: '/api/likes/users/:userId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-```json
-[
-	{
-		"id": 2,
-		"userId": 1,
-		"tweet": "loving these bird gifs! hahaha",
-		"image": null,
-		"gif": "[https://media.giphy.com/media/3o7WIKJzFh68P9iJI4/giphy.gif](https://media.giphy.com/media/3o7WIKJzFh68P9iJI4/giphy.gif)",
-		"createdAt": ["Sun","Oct","09","2022"],
-		"updatedAt": ["Sun","Oct","09","2022"],
-		"User": 
-			{
-			"id": 1,
-			"firstName": "Demo",
-			"lastName": "Bird",
-			"username": "demo",
-			"bio": "I am the demo user and the official Twitter logo!",
-			"location": "Everywhere",
-			"website": "[https://twitter.com](https://twitter.com/)",
-			"profileImage": "[http://store-images.s-microsoft.com/image/apps.50484.9007199266244427.4d45042b-d7a5-4a83-be66-97779553b24d.2c71c1ea-c28f-4dd1-b72d-c43cdd3476f4](http://store-images.s-microsoft.com/image/apps.50484.9007199266244427.4d45042b-d7a5-4a83-be66-97779553b24d.2c71c1ea-c28f-4dd1-b72d-c43cdd3476f4)",
-			"coverImage": "[https://media.wired.com/photos/5941a9186600f013e9634520/191:100/w_1910,h_1000,c_limit/Twitter-FeatureArt.jpg](https://media.wired.com/photos/5941a9186600f013e9634520/191:100/w_1910,h_1000,c_limit/Twitter-FeatureArt.jpg)",
-			"verified": true,
-			"createdAt": "2022-10-09T18:43:05.000Z",
-			"updatedAt": "2022-10-09T18:43:05.000Z"},
-			"createdAt1": "2022-10-09T18:43:05.000Z",
-			"commentCount": 0,
-			"retweetCount": 1,
-			"likeCount": 3,
-			"likes": 
-				[
-					{	
-					"id": 1,
-					"userId": 1,
-					"tweetId": 2,
-					"createdAt": "2022-10-09T18:43:05.000Z",
-					"updatedAt": "2022-10-09T18:43:05.000Z"},
-					{
-					"id": 5,
-					"userId": 3,
-					"tweetId": 2,
-					"createdAt": "2022-10-09T18:43:05.000Z",
-					"updatedAt": "2022-10-09T18:43:05.000Z"
-					}
-				],
-			"retweets": [
-				{
-					"id": 2,
-					"userId": 3,
-					"tweetId": 2,
-					"createdAt": "2022-10-09T18:43:05.000Z",
-					"updatedAt": "2022-10-09T18:43:05.000Z"
-				}	
-			]
-		}
-]
-```
-* Error response: Could not find a User with the specified id.
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-```json
-{
-	"message": "Could not find a User with the specified id.",
-	"statusCode": 404
-}
-```
 
 ## Get all the followers for the user
 
@@ -1362,3 +1391,137 @@ Delete a follow
 }
 ```
 
+
+## Create a Retweet for tweet based on the tweet id
+
+Retweet (Create) a tweet based on tweet id
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: '/api/retweets/tweets/:tweetId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{ 
+	"id": 1,
+	"userId": 1
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
+```
+
+* Error response: Cannot retweet a tweet twice.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Cannot retweet a tweet twice.",
+	"statusCode": 404
+}
+```
+* Error response: Could not find a Tweet with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a Tweet with the specified id.",
+	"statusCode": 404
+}
+```
+
+## Delete a Retweet
+
+Delete an existing retweet on a tweet
+
+* Require Authentication: true
+* Require proper authorization: Retweet must belong to the current 'Retweet' on the tweet
+* Request
+  * Method: DELETE
+  * URL: '/api/retweets/tweets/:tweetId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+```json
+{ 
+	"id": 1,
+	"userId": 1
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
+```
+
+* Error response: Cannot undo a retweet you did not already retweet.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message":"Cannot undo a retweet you did not already retweet.",
+	"statusCode": 404
+}
+```
+* Error response: Could not find a Tweet with the specified id.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{
+	"message": "Could not find a Tweet with the specified id.",
+	"statusCode": 404
+}
+```
+
+## Get all Retweets for user
+
+Gets all retweeted tweets by user id
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: '/api/retweets/tweets/:tweetId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+{ 
+	"id": 1,
+	"userId": 1
+	"tweet": "my first tweet!",
+	"image": null,
+	"gif": null,
+	"createdAt": "2021-11-19 20:39:36",
+	"updatedAt": "2021-11-19 20:39:36"
+}
+```
