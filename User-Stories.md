@@ -79,6 +79,11 @@ As a logged in user I can log out of the application on the nav bar.
 ### Create Follows
 * Logged in users can follow other users
 
+## Retweets
+### Create Retweet
+* Logged in users can retweet other retweets
+* Retweets for each user can be viewed on the Retweet tab on user page
+
 ### View Following and Followers
 * Logged in users can view their following count and follower count on their profile page. 
 * A user can also view another users' follows and followers count on their respective profile page. 
@@ -88,9 +93,4 @@ As a logged in user I can log out of the application on the nav bar.
 * Logged in users can unfollow (delete) a user.
 * The unfollowed account's tweets will no longer be featured on the logged users' feed.
 * The follow/follower count will be subtracted from respective profiles. 
-
-## Search
-### Search Bar
-* Logged in users can search for users on the search bar. 
-* Users can start typing users should appear as options to select and click through their profile page.
 
